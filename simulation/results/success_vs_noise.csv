@@ -1,0 +1,18 @@
+table,row,success_pct,ARRIVED,NO_PATH,FALSE_NO_PATH,CRASH,LOST,WRONG_NODE,mean_time_s
+level,0,100.00,740,260,0,0,0,0,8.69
+level,0.5,100.00,740,260,0,0,0,0,8.67
+level,1,99.40,736,258,3,3,0,0,8.63
+level,2,99.70,739,258,1,2,0,0,8.55
+level,3,97.30,720,253,16,9,1,1,8.42
+level,4,93.10,688,243,37,26,3,3,8.32
+level,6,81.90,604,215,44,69,57,11,8.11
+single,ir_flip = 0.02,99.60,737,259,0,1,0,3,8.58
+single,sonar_sigma_cm = 2,100.00,740,260,0,0,0,0,8.69
+single,sonar_false_pos = 0.08,97.10,711,260,29,0,0,0,8.74
+single,sonar_miss = 0.08,98.30,734,249,0,17,0,0,8.67
+single,wheel_slip = 0.12,100.00,740,260,0,0,0,0,8.67
+single,wheel_imbalance = 0.12,99.70,739,258,0,3,0,0,8.36
+single,turn_error = 0.2,99.70,738,259,0,1,2,0,8.75
+junction,>= 3 sensors,6.70,0,67,48,27,9,849,nan
+junction,>= 4 sensors,99.40,736,258,3,3,0,0,8.63
+junction,>= 5 sensors,6.80,0,68,69,466,29,368,nan

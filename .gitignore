@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Generated captures and media (large)
+simulation/captures/
+*.mp4
+*.mov
+*.avi
+*.gif
+
+# Local robot logs and generated outputs
+run_log*.txt
+test_log.txt
+simulation/results/real_vs_twin.*
+
+# Editor and system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

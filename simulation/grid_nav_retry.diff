@@ -1,0 +1,22 @@
+--- grid_nav.py
++++ grid_nav.py (proposed, NOT applied)
+@@ -103,7 +103,7 @@
+
+
+ # ----------------------------------------------- mission loop (sonar + replan)
+-def navigate(node, heading, goal, do, blocked_ahead, blocked):
++def navigate(node, heading, goal, do, blocked_ahead, blocked, retries=0):
+     """Drive from `node` (facing `heading`) to `goal`, one node at a time.
+
+     do(cmd)          run 'F'/'L'/'R'/'U' (real motors, or the simulator animation)
+@@ -117,6 +117,10 @@
+     while node != goal:
+         path = bfs(node, goal, blocked, heading)
+         if path is None:
++            if retries > 0 and blocked:
++                retries -= 1
++                blocked.clear()             # obstacles may have moved: look again
++                continue
+             return NO_PATH, node, heading
+         nxt = path[1]
+         want = heading_of(node, nxt)

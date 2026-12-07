@@ -1,0 +1,14 @@
+TEST F F R F F R F F R F F R start IR 00110
+after F IR 01100 took 1598 ms
+after F IR 00000 took 1467 ms
+after R IR 01100 took 877 ms
+after F IR 00010 took 1538 ms
+after F IR 00000 took 1588 ms
+after R IR 01100 took 869 ms
+after F IR 00010 took 1537 ms
+after F IR 00000 took 1590 ms
+after R IR 01100 took 937 ms
+after F IR 00010 took 1498 ms
+after F IR 00000 took 1599 ms
+after R IR 01100 took 887 ms
+done - check where the axle is

@@ -1,0 +1,8 @@
+# Python packages for the simulation (PC). Install with: pip install -r requirements.txt
+pygame-ce>=2.5
+numpy>=1.26
+matplotlib>=3.8
+imageio>=2.34
+imageio-ffmpeg>=0.5
+# Only needed for live mode (robot connected over USB): python simulation/real_ui.py --port COMx
+pyserial>=3.5
