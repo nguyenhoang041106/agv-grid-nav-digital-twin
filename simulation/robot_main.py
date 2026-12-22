@@ -207,9 +207,15 @@ class HAL:
         return time.ticks_diff(time.ticks_ms(), t0)
 
     def wait_ms(self, ms):
-        """Sleep so that calls come every `ms` (keeps the 10 ms loop exact even
-        though the loop body itself takes 1-2 ms)."""
+        """A control-loop tick (ms == LOOP_MS) is scheduled: calls come every
+        `ms`, even though the loop body itself takes 1-2 ms. Any other wait is a
+        duration (creep, blind part of a turn, settle pause, sonar gap) and
+        always lasts the whole `ms`, however long the program was busy before."""
         now = time.ticks_ms()
+        if ms != self.cfg.LOOP_MS:
+            self._next = time.ticks_add(now, ms)
+            time.sleep_ms(ms)
+            return
         self._next = time.ticks_add(self._next, ms)
         w = time.ticks_diff(self._next, now)
         if w <= 0 or w > ms:              # late, or the first call after a pause

@@ -120,7 +120,24 @@ time.sleep_ms = _sleep_ms
 import robot_main  # noqa: E402  (after the fakes)
 
 
-def run(obstacles, start=(0, 0), heading=grid_nav.S, goal=(2, 2), noise=None, seed=0, telemetry=False):
+class StallingLog:
+    """Stands in for run_log.txt on the ESP32's flash: writing the one line that
+    contains `text` blocks the program for `ms` (the robot is standing still)."""
+
+    def __init__(self, text, ms):
+        self.text, self.ms, self.stalls = text, ms, 0
+
+    def write(self, line):
+        if self.text in line:
+            self.stalls += 1
+            time.sleep_ms(self.ms)
+
+    def close(self):
+        pass
+
+
+def run(obstacles, start=(0, 0), heading=grid_nav.S, goal=(2, 2), noise=None, seed=0, telemetry=False,
+        log_file=None):
     """robot_main.run_mission on a twin. -> (status, commands, twin, printed text)."""
     cfg = robot_main.Config()
     # the twin has no model for the real robot's extra ~4 cm of travel, so in simulation the robot
@@ -130,14 +147,19 @@ def run(obstacles, start=(0, 0), heading=grid_nav.S, goal=(2, 2), noise=None, se
                    start, heading, noise, seed)
     Board.current = Board(tw, cfg)
     hal = robot_main.HAL(cfg)
-    robot_main.TELEMETRY = telemetry
+    robot_main.TELEMETRY = telemetry or log_file is not None
     robot_main.LOG_FILE = None          # no file writes on the PC
+    if log_file is not None:            # ... except into the stand-in object
+        robot_main.LOG_FILE = "run_log.txt"
+        robot_main.open = lambda *a, **k: log_file
     out = io.StringIO()
     try:
         with redirect_stdout(out):
             st, node, hd, cmds = robot_main.run_mission(hal, cfg, start, heading, goal)
     except twin.TwinCrash:
         return "CRASH", None, tw, out.getvalue()
+    finally:
+        robot_main.__dict__.pop("open", None)
     return st, cmds, tw, out.getvalue()
 
 
@@ -204,6 +226,51 @@ class TestRobotMain(unittest.TestCase):
         self.assertIn("SONAR 1,0 1", text)                    # the box was seen
         self.assertEqual(sum(1 for l in lines if l.split()[2] == "CMD"), len(cmds))
         print("\n  example telemetry:\n    " + "\n    ".join(lines[:6]) + "\n    ...\n    " + lines[-1])
+
+    def _hal(self):
+        cfg = robot_main.Config()
+        tw = twin.Twin(agv_config.DEFAULT, twin.Arena(agv_config.DEFAULT, 3, 3), (0, 0), grid_nav.S)
+        Board.current = Board(tw, cfg)
+        return robot_main.HAL(cfg), tw
+
+    def test_timed_wait_lasts_its_full_time_after_a_pause(self):
+        # creep, blind turn and sonar gap are durations: time spent BEFORE the call
+        # (logging, planning) must not be taken off them
+        hal, tw = self._hal()
+        hal.wait_ms(10)
+        tw.wait_ms(120)                              # the program is busy elsewhere
+        t0 = tw.t_ms
+        hal.wait_ms(300)
+        self.assertEqual(tw.t_ms - t0, 300)
+
+    def test_control_loop_tick_still_absorbs_its_own_work(self):
+        # the 10 ms loop is scheduled: 3 ms of work in the body means 7 ms of sleep
+        real = time.ticks_ms, time.sleep_ms
+        clock, slept = [1000], []
+
+        def sleep(ms):
+            slept.append(ms)
+            clock[0] += ms
+
+        self._hal()
+        time.ticks_ms, time.sleep_ms = (lambda: clock[0]), sleep
+        try:
+            hal = robot_main.HAL(robot_main.Config())
+            for _ in range(3):
+                clock[0] += 3
+                hal.wait_ms(10)
+        finally:
+            time.ticks_ms, time.sleep_ms = real
+        self.assertEqual(slept, [7, 7, 7])
+
+    def test_flash_stall_before_a_turn_does_not_shorten_it(self):
+        # 127 ms is the extra gap seen after one telemetry line in the real M2 logs.
+        # Here it hits the line that reports the box, right before the robot turns away.
+        flash = StallingLog("SONAR 1,1 1", 127)
+        st, cmds, tw, _ = run({(1, 1), (2, 1)}, log_file=flash)
+        self.assertEqual(flash.stalls, 1)
+        self.assertEqual(st, grid_nav.ARRIVED, cmds)
+        self.assertTrue(tw.at_node((2, 2)), (tw.x, tw.y))
 
 
 if __name__ == "__main__":
