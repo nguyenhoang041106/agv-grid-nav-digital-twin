@@ -169,6 +169,19 @@ class TestSensing(unittest.TestCase):
             self.assertEqual(bad.update((1, 1), True, 0), sensing.AGAIN)    # poor sensor: ask again
         self.assertEqual(bad.update((1, 1), True, 0), sensing.BLOCKED)      # 4 hits in a row
 
+    def test_log_odds_never_clears_a_node_on_an_echo(self):
+        # seen empty on two earlier visits, then a box moves in: the old "clear"
+        # evidence must not outvote what the sonar hears right now
+        b = sensing.LogOdds(0.999, 0.001)
+        for _ in range(2):
+            b.begin((1, 1))
+            self.assertEqual(b.update((1, 1), False, 0), sensing.FREE)
+        b.begin((1, 1))
+        answers = [b.update((1, 1), True, 0)]
+        while answers[-1] == sensing.AGAIN and len(answers) < 20:
+            answers.append(b.update((1, 1), True, 0))
+        self.assertEqual(answers[-1], sensing.BLOCKED, answers)
+
     def test_expiry_and_decay(self):
         b = sensing.Belief(expiry_s=10)
         b.update((1, 1), True, 0.0)

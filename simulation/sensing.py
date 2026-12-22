@@ -132,6 +132,8 @@ class LogOdds(Belief):
         if l >= self.l_block or (self.n >= self.max_checks and l > 0):
             self.declared.add(node)                         # (2nd case: out of checks, go with the evidence)
             return BLOCKED
+        if hit:
+            return AGAIN            # never clear a node the sonar is echoing from right now
         if l <= self.l_free or self.n >= self.max_checks:
             self.declared.discard(node)
             return FREE
