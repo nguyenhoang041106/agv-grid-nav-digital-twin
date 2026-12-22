@@ -268,8 +268,8 @@ timeline marks: blue = replan, orange = obstacle found, red triangle = deadlock 
 5. **Private beliefs** cost about 3 % (3.79 vs 3.89 jobs/min, 4 AGVs): every AGV has to find the
    same box itself.
 6. **Twin check**: the warehouse on digital twins gives the same throughput as grid mode within 3 %
-   (3.93 vs 3.89 with 4 AGVs). With the assumed noise level 1, 1 of 30 runs lost a job to a sonar
-   phantom (a station was believed blocked).
+   (3.93 vs 3.89 with 4 AGVs). With the assumed noise level 1, 4 of 30 runs ended PARTIAL (1 to 4 jobs
+   not done); each of them had a sonar phantom in its obstacle map.
 7. CBS equals the exact joint-space optimum on 60 random small instances (tested).
 
 ### What can NOT run on the single real robot
