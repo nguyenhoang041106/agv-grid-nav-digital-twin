@@ -48,6 +48,8 @@ Folder layout: `grid_nav.py` in the project root (UNCHANGED), everything below i
     python simulation/test_twin.py
     python simulation/test_sim_ui.py
     python simulation/test_planners.py
+    python simulation/test_robot_main.py             # the real robot_main.py on the twin
+    python simulation/test_telemetry.py
 
     python simulation/fleet_ui.py                    # FLEET, interactive
     python simulation/fleet_ui.py --demo fleet.mp4   # scripted fleet tour (about 2 min of video, also .gif)
@@ -58,7 +60,7 @@ Folder layout: `grid_nav.py` in the project root (UNCHANGED), everything below i
     python simulation/test_fleet.py                  # 85 checks incl. 1000 stress scenarios (about 3 min)
     python simulation/test_fleet.py --quick          # 200 stress scenarios
 
-The PNG charts are not stored in the project (text files only). `experiments.py --charts` and
+The PNG charts are stored in `simulation/results/`. `experiments.py --charts` and
 `fleet_experiments.py --charts` redraw them from the CSV files in a few seconds; `failure_study.py`
 redraws its own chart.
 
@@ -170,7 +172,8 @@ assumed noise profile of `agv_config.py`. Numbers are in `results/`.
 * **Does grid_nav.navigate cope?** It never drives into a moved obstacle (it checks before every
   hop), but it never forgets, so it reports NO_PATH too early. `grid_nav_retry.diff` is the smallest
   fix (optional `retries` argument, default 0 = today's behaviour). It is NOT applied.
-* **Exploration** uses only `do()` / `blocked_ahead()`. The final run skips the sonar (static world).
+* **Exploration** uses only `do()` / `blocked_ahead()`. The final run skips the sonar (static world);
+  in dynamic mode every hop is checked, in all three phases.
 
 ### Smarter-navigation findings (simulation, 1000 seeds per row)
 

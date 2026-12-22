@@ -84,8 +84,8 @@ python simulation/compare.py simulation/results/real_runs/runA_box_1_0.txt --lay
 python simulation/real_ui.py simulation/results/real_runs/runA_box_1_0.txt --layout 1,0
 ```
 
-`pip install -r requirements.txt` installs pygame-ce, numpy, matplotlib, imageio and
-imageio-ffmpeg. `pyserial` is only needed to mirror the real robot live over USB
+`pip install -r requirements.txt` installs pygame-ce, numpy, matplotlib, imageio,
+imageio-ffmpeg and pyserial. `pyserial` is only needed to mirror the real robot live over USB
 (`python simulation/real_ui.py --port COM5`).
 
 ## Use on the real robot (ESP32, MicroPython)
