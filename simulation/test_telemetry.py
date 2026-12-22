@@ -319,6 +319,19 @@ with tempfile.TemporaryDirectory() as d:
     check("fake_robot --mode turns --thonny", rc3 == 0 and "TEST_MODE = turns" in txt)
     check("missing file is reported", rc4 == 2)
 
+    def quiet_compare(run_no):
+        old, sys.stdout = sys.stdout, open(os.devnull, "w")
+        try:
+            return compare.main([log, "--run", run_no])
+        except Exception as e:
+            return type(e).__name__
+        finally:
+            sys.stdout.close()
+            sys.stdout = old
+
+    got = [quiet_compare("9"), quiet_compare("-1")]
+    check("compare.py --run out of range is reported", got == [2, 2], got)
+
 section("12 real_ui (headless)")
 try:
     import pygame

@@ -333,6 +333,9 @@ def main(argv=None):
     if not p.runs:
         print("no runs found in", a.log)
         return 2
+    if not 0 <= a.run <= len(p.runs):
+        print("no run %d in %s: it has %d" % (a.run, a.log, len(p.runs)))
+        return 2
     run = p.runs[a.run - 1] if a.run else p.runs[-1]
     layout = parse_layout(a.layout) if a.layout is not None else None
     real, tw, cmp = compare_run(run, layout, a.noise, a.seed)
