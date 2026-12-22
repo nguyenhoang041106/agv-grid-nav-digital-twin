@@ -26,12 +26,12 @@ grid,12x12,appear/disappear,"navigate_plus (D* Lite, expiry 45 s, patience 3)",9
 grid,12x12,both,grid_nav.navigate (unchanged),88.2000,81.6000,11.8000,0.0000,26.9191,54.1227,30.6060
 grid,12x12,both,grid_nav + proposed retry diff (3),99.6000,98.3000,0.4000,0.0000,28.1119,57.4248,34.2850
 grid,12x12,both,"navigate_plus (D* Lite, expiry 45 s, patience 3)",99.9000,98.7000,0.1000,0.0000,28.1094,57.4923,34.3080
-twin,5x5,walkers,grid_nav.navigate (unchanged),88.7000,79.9000,11.3000,0.0000,9.4493,19.1617,10.8420
-twin,5x5,walkers,grid_nav + proposed retry diff (3),99.4000,95.3000,0.6000,0.0000,10.2246,21.4168,12.8590
-twin,5x5,walkers,"navigate_plus (D* Lite, expiry 45 s, patience 3)",99.8000,95.9000,0.2000,0.0000,10.3087,21.6802,14.9780
-twin,5x5,appear/disappear,grid_nav.navigate (unchanged),97.5000,92.8000,2.5000,0.0000,9.1422,18.1984,10.1570
-twin,5x5,appear/disappear,grid_nav + proposed retry diff (3),99.5000,97.6000,0.5000,0.0000,9.2254,18.5338,10.8440
-twin,5x5,appear/disappear,"navigate_plus (D* Lite, expiry 45 s, patience 3)",99.6000,97.8000,0.4000,0.0000,9.2393,18.5847,10.8630
-twin,5x5,both,grid_nav.navigate (unchanged),91.4000,88.0000,8.6000,0.0000,8.9568,17.6529,10.0290
-twin,5x5,both,grid_nav + proposed retry diff (3),99.5000,99.2000,0.5000,0.0000,9.2823,18.6762,11.0430
-twin,5x5,both,"navigate_plus (D* Lite, expiry 45 s, patience 3)",99.7000,99.4000,0.3000,0.0000,9.3058,18.7485,11.0650
+twin,5x5,walkers,grid_nav.navigate (unchanged),88.7000,79.9000,11.3000,0.0000,9.4493,19.1619,10.8420
+twin,5x5,walkers,grid_nav + proposed retry diff (3),99.4000,95.3000,0.6000,0.0000,10.2246,21.4171,12.8590
+twin,5x5,walkers,"navigate_plus (D* Lite, expiry 45 s, patience 3)",99.8000,95.9000,0.2000,0.0000,10.3087,21.6804,14.9780
+twin,5x5,appear/disappear,grid_nav.navigate (unchanged),97.5000,92.8000,2.5000,0.0000,9.1422,18.1991,10.1570
+twin,5x5,appear/disappear,grid_nav + proposed retry diff (3),99.5000,97.6000,0.5000,0.0000,9.2254,18.5345,10.8440
+twin,5x5,appear/disappear,"navigate_plus (D* Lite, expiry 45 s, patience 3)",99.6000,97.8000,0.4000,0.0000,9.2393,18.5854,10.8630
+twin,5x5,both,grid_nav.navigate (unchanged),91.4000,88.0000,8.6000,0.0000,8.9568,17.6532,10.0290
+twin,5x5,both,grid_nav + proposed retry diff (3),99.5000,99.2000,0.5000,0.0000,9.2823,18.6765,11.0430
+twin,5x5,both,"navigate_plus (D* Lite, expiry 45 s, patience 3)",99.7000,99.4000,0.3000,0.0000,9.3058,18.7488,11.0650

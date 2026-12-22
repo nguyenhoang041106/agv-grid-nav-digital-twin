@@ -186,8 +186,8 @@ assumed noise profile of `agv_config.py`. Numbers are in `results/`.
    grid_nav's "straight first" tie-break already avoids most turns, and unknown obstacles dominate.
 4. Sonar threshold: anything from 22 to 45 cm behaves the same; below 20 cm the robot crashes, from
    52 cm it sees the box two nodes away. 27 cm is inside the safe band. 3 pings instead of 1 cut
-   false no-paths from 7.5 % to 0.3 % at noise level 2.
-5. 2-of-3 confirmation is the most robust belief model (98.5 % at noise level 4 vs 95.0 % single)
+   false no-paths from 7.0 % to 0.3 % at noise level 2.
+5. 2-of-3 confirmation is the most robust belief model (97.3 % at noise level 4 vs 93.7 % single)
    but doubles the sonar checks. Re-checking with patience raises crashes when the sonar can miss.
 6. Dynamic world: unchanged grid_nav.navigate never crashed but gives up too early (77-80 % arrive
    with walkers). The 5-line retry diff brings that to 95-96 %, navigate_plus to 96-97 %.
