@@ -10,7 +10,7 @@ run on the real robot (ESP32, MicroPython) and in the simulator (Python 3, pygam
 
 ## Live demo
 
-**[Open the demo in your browser](https://nguyenhoang041106.github.io/agv-grid-nav-digital-twin/)**: add boxes and watch the robot replan, compare the twin with the real robot's logs, or run a small fleet. Nothing to install.
+**[Open the demo in your browser](https://nguyenhoang041106.github.io/agv-grid-nav-digital-twin/)**: add boxes and watch the robot replan, compare the twin with the real robot's logs and videos, or run a small fleet. Nothing to install.
 
 ![The robot finds a box and replans](docs/web-demo.gif)
 
@@ -111,3 +111,7 @@ array, an HC-SR04 ultrasonic sensor and a 2x18650 battery pack. Grid: 3x3 nodes,
 Experiment tables are in `simulation/results/`, and real-robot results in
 `simulation/results/real_runs/` (the summary is `real_tests_summary.md`). In the recorded real-robot
 runs the robot performed the same actions as the digital twin predicted.
+
+Positions were also measured from videos of the real runs: the twin's path is 1.3 cm RMS from the
+robot's over 14 driving runs (worst 3.2 cm). The same videos show one turn-around that stopped short,
+which the logs did not. See [`simulation/results/video_compare/`](simulation/results/video_compare/).

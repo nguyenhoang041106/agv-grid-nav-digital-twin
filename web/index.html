@@ -58,7 +58,8 @@
       <p id="c-summary" class="headline">Comparing the recorded runs&hellip;</p>
       <p class="hint">Each real run is a log written by the robot. The twin gets the same box layout, no noise, and has to predict
          what the robot did. The log holds actions and times, not position, so the robot's movement between log lines is interpolated and its line sensors stay grey. The twin's motor model was
-         calibrated from forward and turn tests on this robot.</p>
+         calibrated from forward and turn tests on this robot.
+         Positions measured from video are further down.</p>
       <p class="hint">Where the path is clear, the real sonar often reports a distance and the twin reports no echo: the twin models the boxes, not the room around the grid. The decision (clear or blocked) is what is compared.</p>
       <div class="row">
         <label>Run <select id="c-run" class="need-py"></select></label>
@@ -75,6 +76,40 @@
           <thead><tr><th>#</th><th>Real</th><th>Twin</th><th>Real s</th><th>Twin s</th><th>Diff s</th><th>Note</th></tr></thead>
           <tbody id="c-rows"></tbody>
         </table>
+      </div>
+
+      <h2>Measured from video</h2>
+      <p id="v-summary" class="headline">Loading the video results&hellip;</p>
+      <p class="hint">The robot was tracked in videos of its real runs, with camera perspective corrected using the tape grid.
+         Cross-track is the sideways distance from the twin's path, wherever each robot is in time. "Same time" also counts
+         being early or late: both drive at about the same speed, but the robot often starts a straight a few tenths of a
+         second after the twin. The twin was not adjusted to these videos.</p>
+      <p id="v-accuracy" class="hint"></p>
+      <div class="pair">
+        <figure>
+          <figcaption><span class="key measured">measured from video</span> <span class="key twin">twin</span></figcaption>
+          <div class="stage"><canvas id="v-canvas" aria-label="Measured path of the robot over the twin's path."></canvas></div>
+        </figure>
+        <div>
+          <p id="v-note" class="msg" role="status"></p>
+          <p class="hint">Picking a run above or in the table shows its paths here.</p>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Run</th><th>Cross-track RMS cm</th><th>Max cm</th><th>Same time max cm</th><th>End cm</th><th>End heading &deg;</th></tr></thead>
+          <tbody id="v-rows"></tbody>
+        </table>
+      </div>
+      <h3>One failure the logs did not show</h3>
+      <p class="hint">In test T4 the first turn-around stopped at about 119&deg; instead of 180&deg; in both takes, so the robot
+         ended facing the wrong way. The twin turned all the way round. The likely cause, not yet tested on the robot: the blind part
+         of the turn is timed for a faster turn rate than the robot has, so its sensors found the side line of the crossing first.</p>
+      <div id="v-figs">
+        <a href="video/t4_turns.png"><img src="video/t4_turns.png" alt="Angle turned in each T4 command: measured, twin and commanded."></a>
+        <a href="video/paths.png"><img src="video/paths.png" alt="Measured and twin paths for all 19 runs."></a>
+        <a href="video/cross_track.png"><img src="video/cross_track.png" alt="Cross-track error of each driving run, RMS and maximum."></a>
+        <a href="video/error_over_time.png"><img src="video/error_over_time.png" alt="Distance between robot and twin at the same time, missions M0 to M3."></a>
       </div>
     </section>
 

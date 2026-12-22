@@ -44,3 +44,10 @@ a { color: var(--accent); }
   section, .pair { grid-template-columns: minmax(0, 1fr); }
   body { padding: 10px; }
 }
+h2 { font-size: 1.2rem; margin: 28px 0 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+h3 { font-size: 1rem; margin: 18px 0 4px; }
+.key::before { content: ""; display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; border-top: 3px solid #257de0; }
+.key.twin { margin-left: 14px; }
+.key.twin::before { border-top: 3px dashed #f47230; }
+#v-rows button { padding: 2px 8px; }
+#v-figs img { display: block; max-width: 100%; height: auto; margin: 0 auto 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }

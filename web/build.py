@@ -14,7 +14,7 @@ import sys
 WEB = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(WEB)
 SIM = os.path.join(ROOT, "simulation")
-STATIC = ("index.html", "style.css", "app.js", "draw.js", "worker.js")
+STATIC = ("index.html", "style.css", "app.js", "draw.js", "video.js", "worker.js")
 PYODIDE = ("pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip",
            "pyodide-lock.json")
 
@@ -39,6 +39,12 @@ def build(out, pyodide_dir):
         manifest.append(name)
     with open(os.path.join(out, "py", "manifest.json"), "w") as f:
         json.dump(sorted(manifest), f)
+
+    # results of the video comparison (simulation/video/report.py and plots.py)
+    results = os.path.join(SIM, "results", "video_compare")
+    shutil.copytree(os.path.join(results, "tracks"), os.path.join(out, "video", "tracks"))
+    for f in glob.glob(os.path.join(results, "*.png")) + [os.path.join(results, "metrics.json")]:
+        shutil.copy(f, os.path.join(out, "video"))
 
     # recording that plays while Python is still loading
     for p in (WEB, SIM, ROOT):

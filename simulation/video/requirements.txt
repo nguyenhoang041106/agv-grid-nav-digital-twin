@@ -1,0 +1,6 @@
+# Only for measuring the robot's path from video (track.py, report.py, plots.py).
+# The simulator and the web demo do not need these.
+numpy
+scipy
+matplotlib
+opencv-python-headless

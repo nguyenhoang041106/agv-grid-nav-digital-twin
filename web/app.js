@@ -1,4 +1,5 @@
 import * as D from "./draw.js";
+import * as video from "./video.js";
 
 const $ = (id) => document.getElementById(id);
 const HEADINGS = { F: "drive forward", L: "turn left", R: "turn right", U: "turn around" };
@@ -191,7 +192,8 @@ async function loadRun() {
     return tr;
   }));
 }
-$("c-run").onchange = loadRun;
+$("c-run").onchange = () => { loadRun(); video.show($("c-run").value); };
+video.load();
 $("c-restart").onclick = () => cmp.p.load(cmp.p.length);
 
 function drawCompare() {
@@ -285,7 +287,7 @@ function drawFleet() {
 }
 
 // ---------------------------------------------------------------- tabs, loop
-const tabs = { drive: [drive.p, drawDrive], compare: [cmp.p, drawCompare], fleet: [flt.p, drawFleet] };
+const tabs = { drive: [drive.p, drawDrive], compare: [cmp.p, () => { drawCompare(); video.draw(); }], fleet: [flt.p, drawFleet] };
 let tab = "drive";
 function openTab(name) {
   tab = tabs[name] ? name : "drive";
