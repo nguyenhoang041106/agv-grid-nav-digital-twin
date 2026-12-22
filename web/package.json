@@ -1,0 +1,6 @@
+{
+  "name": "agv-web-demo",
+  "private": true,
+  "description": "Build dependency of the web demo: the Python runtime that is copied into the site.",
+  "dependencies": { "pyodide": "314.0.8" }
+}

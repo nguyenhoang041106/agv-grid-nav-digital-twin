@@ -8,6 +8,23 @@ real robot.
 The same navigation brain (`grid_nav.py`) and the same reflex layer (`simulation/node_layer.py`)
 run on the real robot (ESP32, MicroPython) and in the simulator (Python 3, pygame).
 
+## Live demo
+
+**[Open the demo in your browser](https://nguyenhoang041106.github.io/agv-grid-nav-digital-twin/)**: add boxes and watch the robot replan, compare the twin with the real robot's logs, or run a small fleet. Nothing to install.
+
+![The robot finds a box and replans](docs/web-demo.gif)
+
+The page runs the same Python files as this repository (through Pyodide); JavaScript only draws. Details are in [`docs/how-it-works.md`](docs/how-it-works.md).
+
+To build it locally:
+
+```
+cd web && npm ci && cd ..
+python web/tests/test_bridge.py
+python web/build.py
+python -m http.server -d site 8000     # then open http://localhost:8000
+```
+
 ## How the robot works
 
 At every node the robot plans a route (BFS), turns toward the next node, makes one sonar check of

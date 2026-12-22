@@ -19,3 +19,5 @@ simulation/results/real_vs_twin.*
 .idea/
 Thumbs.db
 desktop.ini
+site/
+web/node_modules/

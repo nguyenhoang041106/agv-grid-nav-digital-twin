@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGV digital twin: live demo</title>
+  <meta name="description" content="An ESP32 AGV that plans, meets unknown obstacles and replans. The robot's own Python code, running in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AGV digital twin</h1>
+    <p>An ESP32 robot that plans a route, finds unknown boxes with its sonar and replans.
+       The navigation code is the robot's own Python, running in your browser.</p>
+    <nav>
+      <button data-tab="drive">Drive</button>
+      <button data-tab="compare">Real vs twin</button>
+      <button data-tab="fleet">Fleet</button>
+      <span id="engine" role="status">Loading Python&hellip;</span>
+    </nav>
+  </header>
+
+  <main>
+    <section id="drive">
+      <div class="stage">
+        <canvas id="drive-canvas" aria-label="Grid with the robot. Click a node to add or remove a box."></canvas>
+      </div>
+      <aside>
+        <p class="hint">Click a crossing to add or remove a box. The robot does not know it is there.</p>
+        <div class="row">
+          <button id="d-play">Pause</button>
+          <button id="d-restart">Restart</button>
+          <label>Speed <select id="d-speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></label>
+        </div>
+        <div class="row">
+          <label>Rows <select id="d-rows" class="need-py"></select></label>
+          <label>Columns <select id="d-cols" class="need-py"></select></label>
+          <label>Noise <select id="d-noise" class="need-py"><option value="0">none</option><option value="1">normal floor</option><option value="2">2x</option><option value="3">3x</option></select></label>
+        </div>
+        <div class="row">
+          <button id="d-random" class="need-py">Random boxes</button>
+          <button id="d-clear" class="need-py">Clear</button>
+          <button id="d-seed" class="need-py">New noise seed</button>
+        </div>
+        <dl class="readout">
+          <dt>Time</dt><dd id="d-time"></dd>
+          <dt>Robot</dt><dd id="d-state"></dd>
+          <dt>Sonar</dt><dd id="d-sonar"></dd>
+          <dt>Plan</dt><dd id="d-plan"></dd>
+        </dl>
+        <p id="d-note" class="hint" role="alert"></p>
+        <p id="d-msg" class="msg" role="status"></p>
+        <ol id="d-log" class="log"></ol>
+      </aside>
+    </section>
+
+    <section id="compare" hidden>
+      <p id="c-summary" class="headline">Comparing the recorded runs&hellip;</p>
+      <p class="hint">Each real run is a log written by the robot. The twin gets the same box layout, no noise, and has to predict
+         what the robot did. The log holds actions and times, not position, so the robot's movement between log lines is interpolated and its line sensors stay grey. The twin's motor model was
+         calibrated from forward and turn tests on this robot.</p>
+      <p class="hint">Where the path is clear, the real sonar often reports a distance and the twin reports no echo: the twin models the boxes, not the room around the grid. The decision (clear or blocked) is what is compared.</p>
+      <div class="row">
+        <label>Run <select id="c-run" class="need-py"></select></label>
+        <button id="c-play">Pause</button>
+        <button id="c-restart">Restart</button>
+      </div>
+      <div class="pair">
+        <figure><figcaption>Real robot <span id="c-real-t"></span></figcaption><div class="stage"><canvas id="c-real"></canvas></div></figure>
+        <figure><figcaption>Digital twin <span id="c-twin-t"></span></figcaption><div class="stage"><canvas id="c-twin"></canvas></div></figure>
+      </div>
+      <p id="c-verdict" class="msg"></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>#</th><th>Real</th><th>Twin</th><th>Real s</th><th>Twin s</th><th>Diff s</th><th>Note</th></tr></thead>
+          <tbody id="c-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="fleet" hidden>
+      <div class="stage">
+        <canvas id="fleet-canvas" aria-label="Several robots moving on a grid."></canvas>
+      </div>
+      <aside>
+        <p id="f-note" class="hint"></p>
+        <div class="row">
+          <label>Scenario <select id="f-name" class="need-py"></select></label>
+          <label>Robots <select id="f-n" class="need-py"></select></label>
+        </div>
+        <div class="row">
+          <label>Planner <select id="f-planner" class="need-py"><option value="prioritized">prioritized</option><option value="cbs">conflict-based search</option><option value="independent">independent</option></select></label>
+          <label>Speed <select id="f-speed"><option value="1">1x</option><option value="3" selected>3x</option><option value="8">8x</option></select></label>
+        </div>
+        <div class="row">
+          <button id="f-play">Pause</button>
+          <button id="f-restart">Restart</button>
+        </div>
+        <dl class="readout">
+          <dt>Time</dt><dd id="f-time"></dd>
+          <dt>Jobs</dt><dd id="f-jobs"></dd>
+          <dt>Result</dt><dd id="f-result"></dd>
+        </dl>
+        <ul id="f-robots" class="robots"></ul>
+        <p class="hint">Grid-level simulation: perfect sonar, action times measured on the twin.
+           The physics version of the fleet runs in the desktop program.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer><a href="https://github.com/nguyenhoang041106/agv-grid-nav-digital-twin">Source code on GitHub</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
