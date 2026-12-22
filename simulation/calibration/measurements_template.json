@@ -1,0 +1,35 @@
+{
+  "_help": "Copy to measurements.json in the data folder and fill in. Lengths in cm, decimal point (4.5 not 4,5). null = not measured.",
+
+  "_tape_width_cm": "width of the black tape, three places, e.g. [4.5, 4.5, 4.4]",
+  "tape_width_cm": [],
+
+  "_box_width_cm": "width of the box face that looks at the sonar, e.g. 8.0",
+  "box_width_cm": null,
+
+  "_ladder_edges_cm": "near and far edge of the 5 stripes, measured from the floor point under the MIDDLE sensor at the start, e.g. [[1.0, 5.5], [11.0, 15.4], [21.1, 25.6], [31.0, 35.5], [41.0, 45.4]]",
+  "ladder_edges_cm": [],
+
+  "_start_mark_accuracy_cm": "how exactly you can put the robot back against the stop",
+  "start_mark_accuracy_cm": 0.2,
+
+  "_timed": "distance_cm = straight line from the start mark to the end mark of the axle midpoint; right_cm = how far to the right of the guide line it ended (left = negative)",
+  "timed": {
+    "T1": {"distance_cm": null, "right_cm": null},
+    "T2": {"distance_cm": null, "right_cm": null},
+    "T3": {"distance_cm": null, "right_cm": null},
+    "T4": {"distance_cm": null, "right_cm": null},
+    "T5": {"distance_cm": null, "right_cm": null},
+    "T6": {"distance_cm": null, "right_cm": null},
+    "T7": {"distance_cm": null, "right_cm": null},
+    "T8": {"distance_cm": null, "right_cm": null},
+    "T9": {"distance_cm": null, "right_cm": null},
+    "T10": {"distance_cm": null, "right_cm": null},
+    "T11": {"distance_cm": null, "right_cm": null},
+    "T12": {"distance_cm": null, "right_cm": null},
+    "T13": {"distance_cm": null, "right_cm": null}
+  },
+
+  "_discard": "run numbers to leave out, e.g. [\"L5\"], if you noticed a bad run too late for the long press",
+  "discard": []
+}
