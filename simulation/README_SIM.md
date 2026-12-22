@@ -113,8 +113,8 @@ on the real pins): it builds `NodeLayer(hal, cfg, start, heading)` and passes `l
 1. **Junction rule must be >= 4 sensors, not >= 3.** Sensor pitch 2.22 cm is smaller than half the
    tape (2.5 cm), so a robot centred on a straight line already has 3 sensors on tape (90.7 % of
    FOLLOW samples in the twin). Crossings read 5, T-junctions and corners read 4. With >= 3 the
-   mission success in the twin is 6.7 %, with >= 4 it is 99.4 %, with >= 5 it is 6.8 % (noise level 1,
-   re-run after the turn-search change).
+   mission success in the twin is 6.7 %, with >= 4 it is 99.6 % (noise level 1). With >= 5 it is also
+   99.6 %, because the newer edge rule (JUNCTION_EDGE_MIN, below) still catches corners and T-junctions.
    It is one number in the config (`JUNCTION_MIN_SENSORS`). On the REAL floor (4.5 cm tape, clean
    corners) this was extended, see "Real robot results" below.
 2. **Creep distance.** With 6.35 cm the axle stops 0.9 cm short of the node, with 7.0 cm 0.2 cm short
@@ -145,7 +145,9 @@ Logs and twin comparisons of every recorded run are in `results/real_runs/`.
    clean, so a corner or an edge T lights only 3 sensors (e.g. 00111) and the ">= 4" rule missed every
    corner. New rule: also accept 3 sensors with an outer one (`JUNCTION_EDGE_MIN = 3`). In the twin on
    a real-like floor: old rule 55-61 % of missions correct, new rule 99-100 %; on the default floor the
-   results are unchanged.
+   results were unchanged in that experiment (150-300 missions). The larger noise study
+   (`results/success_vs_noise.md`, 1000 missions) does differ, mostly under heavy noise: at level 6
+   success is 76.3 % with the edge rule and 81.9 % without it.
 5. **Missions** (start (0,0) facing S, goal (2,2), one unknown box): box on (1,0): BLOCKED at 18.6 cm,
    L F F R F F, ARRIVED in 8.30 s (twin 8.44 s); box on (1,1): F F L F F, ARRIVED in 7.17 s (twin
    7.49 s). In both runs the twin predicted exactly the same actions.

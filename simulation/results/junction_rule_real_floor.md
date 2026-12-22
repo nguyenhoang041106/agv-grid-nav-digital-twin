@@ -48,4 +48,7 @@ Conclusions:
    the error came from the floor model (sensor width, corner stubs), not from the logic.
 2. The new rule fixes it (55-61 % -> 99-100 %) and gives IDENTICAL results on the
    twin's default floor, so all earlier simulation results stay valid.
+   Correction (2026-12-22): this holds for the table above only. In the 1000-mission noise study
+   (`success_vs_noise.md`) the edge rule changes the results: 99.4 -> 99.6 % correct at noise level 1,
+   but 81.9 -> 76.3 % at level 6 (wrong-node outcomes 11 -> 60).
 3. The real robot then passed the square and both box missions.
