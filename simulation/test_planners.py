@@ -206,6 +206,16 @@ class TestDynamicWorld(unittest.TestCase):
                             dynamics=dict(walkers=len(obs) // 2, p_move=0.5, p_flicker=0.3))
                 self.assertNotEqual(M.run(sp, mode).outcome, "CRASH", (mode, seed))
 
+    def test_exploration_among_moving_obstacles_never_crashes(self):
+        # trust_map=False is what the UI passes in dynamic mode: a node that was
+        # free a moment ago may hold a box now, in every phase of the mission
+        for mode in ("grid", "twin"):
+            for seed in range(60 if mode == "grid" else 25):
+                obs = worlds.random_map(5, 5, seed, 0.2) - {(4, 4)}
+                sp = M.Spec(5, 5, obs, planner="explore", trust_map=False, seed=seed,
+                            dynamics=dict(walkers=(len(obs) + 1) // 2, p_move=0.5, p_flicker=0.25))
+                self.assertNotEqual(M.run(sp, mode).outcome, "CRASH", (mode, seed))
+
     def test_dynamics_is_deterministic_and_keeps_rules(self):
         obs = worlds.random_map(6, 6, 5, 0.25) - {(5, 5)}
         a = worlds.Dynamics(6, 6, obs, (5, 5), 7, walkers=4, p_flicker=0.5)

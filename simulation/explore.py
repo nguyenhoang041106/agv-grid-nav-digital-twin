@@ -8,6 +8,7 @@
 # Phase 2 RETURN   drive back to the start.
 # Phase 3 RUN      time-optimal route start -> goal on the finished map. With
 #                  trust_map=True it skips the sonar checks (static world only).
+#                  trust_map=False checks before every hop, in all three phases.
 #
 # Uses only do(cmd) and blocked_ahead(), like grid_nav.navigate.
 
@@ -51,21 +52,32 @@ def explore_then_run(node, heading, goal, do, blocked_ahead, rows, cols, costs=N
             do(t)
             heading = h
 
+    def mark_blocked(v):
+        free.discard(v)
+        blocked.add(v)
+        nav.set_blocked(v, True)
+        if on_belief:
+            on_belief(blocked)
+
     def drive(path):
+        """False if a box turned up on the way (only looked for when not trust_map)."""
         nonlocal node
         for nxt in path[1:]:
             turn_to(grid_nav.heading_of(node, nxt))
+            if not trust_map and blocked_ahead():
+                mark_blocked(nxt)
+                return False
             do('F')
             node = nxt
+        return True
 
     def goto(targets):
+        """True = arrived, False = stopped by a box, None = no known route."""
         nav.targets = set(targets)
         path = nav.plan(node, heading)
         if on_plan:
             on_plan(nav, path)
-        if path:
-            drive(path)
-        return path is not None
+        return drive(path) if path else None
 
     phase("EXPLORE")
     while True:
@@ -82,12 +94,13 @@ def explore_then_run(node, heading, goal, do, blocked_ahead, rows, cols, costs=N
                 free.add(v)
                 nav.set_blocked(v, False)
         open_nodes = [n for n in free if unknown(n)]
-        if not open_nodes or not goto(open_nodes):
+        if not open_nodes or goto(open_nodes) is None:
             break
     info["free"], info["blocked"] = set(free), set(blocked)
 
     phase("RETURN")
-    goto([start])
+    while goto([start]) is False:                       # go round what turned up
+        pass
     info["t_explore"] = clock() - t0
 
     phase("RUN")
