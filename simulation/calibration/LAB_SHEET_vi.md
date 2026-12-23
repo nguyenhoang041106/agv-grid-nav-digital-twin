@@ -23,7 +23,7 @@ Mỗi phép đo có hai loại lượt: **fit** (dùng để tính giá trị) v
 **Nạp chương trình** (cắm USB, pin **tắt**)
 
 1. Trong Thonny, tải `main.py` đang có trên ESP32 về máy tính và đổi tên thành `main_robot_goc.py`. Đây là bản sao lưu.
-2. Chép lên ESP32: `grid_nav.py` (ở thư mục gốc dự án), `simulation/node_layer.py`, `simulation/robot_main.py` (bản mới nhất), và `cal.py`, `main.py` trong `simulation/calibration/board/`.
+2. Chép lên ESP32: `grid_nav.py` (ở thư mục gốc dự án), `simulation/node_layer.py`, `simulation/robot_main.py` (bản mới nhất trên GitHub), và `cal.py`, `main.py` trong `simulation/calibration/board/`.
 3. Nếu trên bo đã có `cal_log.csv` từ lần trước, tải về rồi xoá cả `cal_log.csv` và `cal_next.txt`.
 4. Nếu bạn đã chỉnh tay `L_SCALE`, `R_SCALE`, `NODE_CREEP_CM`... trong `robot_main.py`, ghi lại. Báo cáo sẽ cảnh báo nếu chúng khác với bản sao số (`agv_config.py`).
 
@@ -181,7 +181,7 @@ Sau mỗi lượt, đánh dấu điểm chạm sàn của hai bánh, lấy **tru
 
 Trục bánh đúng nút góc của lưới 3 × 3, quay mặt dọc theo cạnh sao cho các ô nằm bên **phải** robot. Robot đi F F R bốn lần. Chạy 2 lượt: Q1 ☐ Q2 ☐
 
-Nếu robot dừng giữa vòng và `cal_log.csv` ghi `ERROR AttributeError`: đó là lỗi sẵn có trong `node_layer.py` (lớp `NodeFault` không tạo được trên MicroPython) khi robot lạc. Lượt đó không được dùng.
+Nếu robot dừng giữa vòng (`cal_log.csv` ghi `HOP_TIMEOUT`, `TURN_NO_LINE` hoặc `ERROR ...`), lượt đó không được dùng.
 
 ## 9. Lấy dữ liệu và kiểm tra ngay tại chỗ
 

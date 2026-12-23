@@ -56,7 +56,7 @@ class TestBoardProgram(unittest.TestCase):
 
             def do(self, cmd):
                 self.hal.drive(120, 120)
-                raise AttributeError("fault class broke")     # what MicroPython does to NodeFault
+                raise AttributeError("something unexpected")
         self.cal.NodeLayer = Broken
         self.cal.arm("square")
         self.cal.run_one(self.cal._hal(), self.cal._button(), "square", 0)

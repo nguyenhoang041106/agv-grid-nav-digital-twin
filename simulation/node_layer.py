@@ -170,7 +170,7 @@ class NodeFault(Exception):
     """The node layer could not finish a command (robot is lost)."""
 
     def __init__(self, kind):
-        Exception.__init__(self, kind)
+        super().__init__(kind)        # MicroPython has no Exception.__init__
         self.kind = kind
 
 

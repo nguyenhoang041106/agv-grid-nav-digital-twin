@@ -267,7 +267,7 @@ def _square(hal, button, run_id):
         status = e.kind
     except Stopped:
         status, stopped = 'STOPPED', True
-    except Exception as e:        # e.g. MicroPython cannot build NodeFault (no Exception.__init__)
+    except Exception as e:        # anything unexpected: stop, log it, keep waiting
         status = 'ERROR ' + type(e).__name__
         print(status, e)
     finally:

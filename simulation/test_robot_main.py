@@ -118,6 +118,7 @@ def _sleep_ms(ms):
 time.sleep_ms = _sleep_ms
 
 import robot_main  # noqa: E402  (after the fakes)
+import node_layer
 
 
 class StallingLog:
@@ -175,6 +176,15 @@ class TestRobotMain(unittest.TestCase):
         for k in names:
             self.assertEqual(getattr(c, k), getattr(d, k), k)
         self.assertEqual(c.NODE_CREEP_CM, d.NODE_CREEP_REAL_CM)
+
+    def test_fault_class_can_be_raised_under_micropython(self):
+        # MicroPython has no Exception.__init__, so calling it by name turns a fault into
+        # AttributeError. CPython accepts it, so only the source can be checked here.
+        for f in (node_layer.__file__, robot_main.__file__, grid_nav.__file__):
+            with open(f, encoding="utf-8") as fh:
+                self.assertNotIn("Exception.__init__(", fh.read(), f)
+        fault = node_layer.NodeFault("HOP_TIMEOUT")
+        self.assertEqual((fault.kind, str(fault)), ("HOP_TIMEOUT", "HOP_TIMEOUT"))
 
     def test_all_256_layouts_like_the_grid_simulator(self):
         nodes = [(r, c) for r in range(3) for c in range(3) if (r, c) != (0, 0)]

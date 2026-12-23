@@ -7,10 +7,6 @@ Step by step (Vietnamese): [LAB_SHEET_vi.md](LAB_SHEET_vi.md).
 **Status:** tested on made-up data with a fake ESP32, and smoke-tested under a MicroPython
 build for the browser. Nothing here has run on the robot yet.
 
-**Known problem outside this kit:** `NodeFault.__init__` in `../node_layer.py` calls
-`Exception.__init__`, which that MicroPython build does not have. A robot fault then raises
-`AttributeError`. `cal.py` catches it in the square test; the firmware itself is not changed.
-
 ## Files
 
 | file | where it runs | what it is |
